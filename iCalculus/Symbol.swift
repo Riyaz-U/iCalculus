@@ -5,7 +5,7 @@
 //  Created by Riyazuddin on 26/12/26.
 //
 
-enum Symbol: String{
+enum Symbol: String {
     case c = "C",
         one = "1",
         two = "2",
@@ -17,9 +17,9 @@ enum Symbol: String{
         eight = "8",
         nine = "9",
         zero = "0",
-        equal = "=",
+        equals = "=",
         divide = "÷",
         multiply = "×",
         add = "+",
-        substract = "−"
+        subtract = "−"
 }
