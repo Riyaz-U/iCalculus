@@ -8,21 +8,11 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var memories = [Symbol.zero]
-
-    private func process(symbol: Symbol){
-        if symbol == .c {
-            self.memories.removeAll()
-            self.memories.append(.zero)
-            
-        } else{
-            self.memories.append(symbol)
-        }
-    }
+    @State private var calculatorState = CalculatorState()
 
     var body: some View {
         VStack {
-            Display(memories: memories)
+            Display(state: calculatorState)
             LazyVGrid(
                 columns: Array(
                     repeating: GridItem(.flexible(), spacing: 12),
@@ -31,22 +21,22 @@ struct ContentView: View {
                 alignment: .center,
                 spacing: 12
             ) {
-                Key(symbol: .seven, onTap: process)
-                Key(symbol: .eight, onTap: process)
-                Key(symbol: .nine, onTap: process)
-                Key(symbol: .divide, onTap: process)
-                Key(symbol: .four, onTap: process)
-                Key(symbol: .five, onTap: process)
-                Key(symbol: .six, onTap: process)
-                Key(symbol: .multiply, onTap: process)
-                Key(symbol: .one, onTap: process)
-                Key(symbol: .two, onTap: process)
-                Key(symbol: .three, onTap: process)
-                Key(symbol: .subtract, onTap: process)
-                Key(symbol: .c, onTap: process)
-                Key(symbol: .zero, onTap: process)
-                Key(symbol: .equals, onTap: process)
-                Key(symbol: .add, onTap: process)
+                Key(symbol: .seven, onTap: calculatorState.process)
+                Key(symbol: .eight, onTap: calculatorState.process)
+                Key(symbol: .nine, onTap: calculatorState.process)
+                Key(symbol: .divide, onTap: calculatorState.process)
+                Key(symbol: .four, onTap: calculatorState.process)
+                Key(symbol: .five, onTap: calculatorState.process)
+                Key(symbol: .six, onTap: calculatorState.process)
+                Key(symbol: .multiply, onTap: calculatorState.process)
+                Key(symbol: .one, onTap: calculatorState.process)
+                Key(symbol: .two, onTap: calculatorState.process)
+                Key(symbol: .three, onTap: calculatorState.process)
+                Key(symbol: .subtract, onTap: calculatorState.process)
+                Key(symbol: .clear, onTap: calculatorState.process)
+                Key(symbol: .zero, onTap: calculatorState.process)
+                Key(symbol: .equals, onTap: calculatorState.process)
+                Key(symbol: .add, onTap: calculatorState.process)
             }
             .padding(20)
             .background(.gray.opacity(0.1))

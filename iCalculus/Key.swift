@@ -8,12 +8,12 @@
 import SwiftUI
 
 struct Key: View {
-    private var symbol: Symbol
-    private var onTap: (Symbol) -> Void
+    private var symbol: Token
+    private var onTap: (Token) -> Void
     
     init(
-        symbol: Symbol,
-        onTap: @escaping (Symbol) -> Void
+        symbol: Token,
+        onTap: @escaping (Token) -> Void
     ) {
         self.symbol = symbol
         self.onTap = onTap
@@ -34,21 +34,21 @@ struct Key: View {
     }
 }
 
-func getKeyBackground(symbol: Symbol) -> Color {
+func getKeyBackground(symbol: Token) -> Color {
     return switch symbol{
     case .one, .two, .three, .four, .five, .six, .seven, .eight, .nine, .zero: .white
     case .equals: .blue
     case .add, .subtract, .divide, .multiply: .blue.opacity(0.1)
-    case .c: .red.opacity(0.1)
+    case .clear: .red.opacity(0.1)
     }
 }
 
-func getKeyColor(symbol: Symbol) -> Color {
+func getKeyColor(symbol: Token) -> Color {
     return switch symbol{
     case .one, .two, .three, .four, .five, .six, .seven, .eight, .nine, .zero: .black
     case .equals: .white
     case .add, .subtract, .divide, .multiply: .indigo
-    case .c: .red
+    case .clear: .red
     }
 }
 

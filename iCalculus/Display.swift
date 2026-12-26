@@ -8,16 +8,15 @@
 import SwiftUI
 
 struct Display: View{
-    private var memories: Array<Symbol> = []
+    private var state: CalculatorState
     
-    init(memories: Array<Symbol>) {
-        self.memories = memories
+    init(state: CalculatorState) {
+        self.state = state
     }
     
     var body: some View {
-        Spacer()
-        Text(memories.map({ symbol in symbol.rawValue }).joined(separator: " "))
-            .font(.system(size: 60, weight: Font.Weight.semibold))
+        Text(state.displayText)
+            .font(.system(size: 68, weight: Font.Weight.light))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
             .frame(
@@ -31,5 +30,5 @@ struct Display: View{
 }
 
 #Preview {
-    Display(memories: [.eight, .add, .five])
+    Display(state: CalculatorState())
 }
