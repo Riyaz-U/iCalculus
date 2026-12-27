@@ -22,6 +22,10 @@ enum Token: String {
          multiply = "×",
          add = "+",
          subtract = "−"
+    
+    var value: Int? {
+        return Int(self.rawValue) // Returns 0-9 for digits, nil for operators
+    }
 }
 
 enum SymbolGroup{

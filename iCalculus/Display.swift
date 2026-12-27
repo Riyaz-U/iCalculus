@@ -15,7 +15,7 @@ struct Display: View{
     }
     
     var body: some View {
-        Text(state.displayText)
+        Text(state.isError ? "Error" : state.displayText)
             .font(.system(size: 68, weight: Font.Weight.light))
             .lineLimit(1)
             .minimumScaleFactor(0.5)
