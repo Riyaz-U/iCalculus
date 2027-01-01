@@ -8,4 +8,5 @@
 enum CalculationError: Error {
     case divisionByZero
     case invalidExpression
+    case overflow
 }

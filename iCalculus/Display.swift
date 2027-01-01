@@ -7,25 +7,24 @@
 
 import SwiftUI
 
-struct Display: View{
-    private var state: CalculatorState
-    
-    init(state: CalculatorState) {
-        self.state = state
-    }
-    
+struct Display: View {
+    let state: CalculatorState
+
     var body: some View {
-        Text(state.isError ? "Error" : state.displayText)
-            .font(.system(size: 68, weight: Font.Weight.light))
+        Text(state.displayText)
+            .font(.system(size: 68, weight: .light))
+            .monospacedDigit()
+            .foregroundStyle(state.isError ? Color.clearLabel : Color.primaryLabel)
             .lineLimit(1)
             .minimumScaleFactor(0.5)
+            // When it still doesn't fit, keep the newest digits visible.
+            .truncationMode(.head)
             .frame(
                 maxWidth: .infinity,
                 maxHeight: .infinity,
                 alignment: .bottomTrailing
             )
-            .padding(20)
-            .background(.gray.opacity(0.1))
+            .padding(24)
     }
 }
 

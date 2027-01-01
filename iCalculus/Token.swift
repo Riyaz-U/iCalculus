@@ -1,5 +1,5 @@
 //
-//  Symbol.swift
+//  Token.swift
 //  iCalculus
 //
 //  Created by Riyazuddin on 26/12/26.
@@ -23,49 +23,21 @@ enum Token: String {
          add = "+",
          subtract = "−"
     
-    var value: Int? {
-        return Int(self.rawValue) // Returns 0-9 for digits, nil for operators
+    /// 0-9 for digit keys, nil for every other key.
+    var digit: Int? {
+        return Int(rawValue)
     }
-}
 
-enum SymbolGroup{
-    case digits
-    case operators
-    case specials
-    
-    var symbols: [Token]{
-        switch self{
-        case .digits:
-            return [
-                .zero,
-                .one,
-                .two,
-                .three,
-                .four,
-                .five,
-                .six,
-                .seven,
-                .eight,
-                .nine
-            ]
-        case .operators:
-            return [.add, .subtract, .multiply, .divide]
-        case .specials:
-            return [.clear]
-        }
-    }
-}
-
-extension Token{
-    func getSymbolGroup() -> SymbolGroup {
-        return if SymbolGroup.digits.symbols.contains(self) {
-            SymbolGroup.digits
-        } else if SymbolGroup.operators.symbols.contains(self){
-            SymbolGroup.operators
-        } else if SymbolGroup.specials.symbols.contains(self){
-            SymbolGroup.specials
-        } else {
-            SymbolGroup.specials
+    /// What VoiceOver reads for this key.
+    var spokenName: String {
+        switch self {
+        case .clear: return "Clear"
+        case .equals: return "Equals"
+        case .divide: return "Divide"
+        case .multiply: return "Multiply"
+        case .add: return "Add"
+        case .subtract: return "Subtract"
+        default: return rawValue
         }
     }
 }
